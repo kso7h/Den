@@ -1,0 +1,230 @@
+:root {
+    --bg-color: #f0ede5;
+    --paper-color: #ffffff;
+    --accent-color: #704214;
+    --text-color: #1a1a1a;
+    --border-color: #c0c0c0;
+    --shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Amiri', serif;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#d1ccc0 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 850px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 2.2rem;
+    color: var(--accent-color);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.papers-stack {
+    position: relative;
+    width: 100%;
+    min-height: 1000px; /* Large height for A4 look */
+    background: white;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    padding: 50px;
+    overflow: hidden;
+}
+
+/* Simulated Scan Aesthetics */
+.papers-stack::before {
+    content: '';
+    position: absolute;
+    top: 30px; right: 30px; left: 30px; bottom: 30px;
+    border: 1px solid rgba(0,0,0,0.05);
+    pointer-events: none;
+}
+
+.paper {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    animation: fadeIn 0.5s ease;
+}
+
+.paper.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.era-title-container {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.era-title {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 2.2rem;
+    color: var(--accent-color);
+}
+
+.poets-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.poet-badge {
+    position: relative;
+    padding: 10px;
+}
+
+.poet-name-container {
+    text-align: right;
+    margin-top: 15px;
+    font-weight: bold;
+    color: var(--accent-color);
+    font-size: 1.3rem;
+    border-bottom: 1px dashed #ccc;
+    width: fit-content;
+    margin-right: auto;
+    margin-left: 0;
+    padding-right: 5px;
+}
+
+.verses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+    margin-top: 5px;
+}
+
+.verse-box {
+    border: 1.5px solid #8b8b8b;
+    padding: 18px;
+    text-align: center;
+    background: #fdfdfd;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    position: relative;
+}
+
+/* Lines inside the box to mimic the scan */
+.verse-box::after {
+    content: '';
+    position: absolute;
+    bottom: 15px; width: 80%; height: 1px;
+    background: rgba(0,0,0,0.05);
+}
+
+.controls {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-btn {
+    padding: 12px 30px;
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: #5a3510;
+    transform: translateY(-2px);
+}
+
+.nav-btn:disabled {
+    background: #d1d1d1;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#page-indicator {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .app-container {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .papers-stack {
+        padding: 25px 15px;
+        min-height: auto;
+    }
+
+    .era-title {
+        font-size: 1.5rem;
+    }
+
+    .verses-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+        gap: 10px;
+    }
+
+    .verse-box {
+        padding: 15px;
+        font-size: 1.1rem;
+        min-height: 70px;
+    }
+
+    .poet-name-container {
+        font-size: 1.1rem;
+    }
+
+    .controls {
+        gap: 15px;
+    }
+
+    .nav-btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+}
